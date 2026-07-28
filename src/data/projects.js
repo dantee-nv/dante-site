@@ -97,7 +97,7 @@ const baseProjects = [
       outcome:
         "The result is an interview-ready systems demo for explaining orchestration, storage layout, data contracts, labeling, dataset versioning, and release reproducibility without using patient data.",
     },
-    status: "in-progress",
+    status: "live",
     tags: [
       "Ophthalmic Imaging",
       "Dagster",
