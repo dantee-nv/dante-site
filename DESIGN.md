@@ -10,7 +10,7 @@ A hiring manager or engineer with two minutes. They want to know: what does this
 - Lead with the result, then the how.
 - Banned words and phrases: effortless, high-impact, leverage, seamless, robust, cutting-edge, "What Makes It Impressive", "interview-ready", "showcase".
 - No copy that talks about the site or about interviews. Describe the work.
-- Numbers need a source in the page ("95% less manual review" says what was measured).
+- A number belongs next to the project it came from. Do not use one project's result as a site-wide claim.
 - Fix typos before shipping. Prefer short sentences and bullets of one line.
 
 ## Visual direction: technical
@@ -19,7 +19,7 @@ A hiring manager or engineer with two minutes. They want to know: what does this
 - One accent, amber `#E8A33D`: links, metrics, status labels and the one primary action. Green/red only for real success/error states.
 - Type: IBM Plex Sans for body and headings, IBM Plex Mono for labels, stacks, metrics and eyebrow text.
 - Corners 4-8px. Chips and tags are square-ish, not pills.
-- Real numbers go up front (results strip on Home). Prefer a table-like list over a grid of cards.
+- Home leads with the claim, a strip of three qualities (no single-project numbers), then a plain list of what Dante does. Prefer a table-like list over a grid of cards.
 - Spacing on a 4px scale; max content width 1100px.
 - Real screenshots beat icons and diagrams-in-boxes.
 
