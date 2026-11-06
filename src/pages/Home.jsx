@@ -4,65 +4,41 @@ import { motion as Motion } from "framer-motion";
 import usePageTitle from "../hooks/usePageTitle";
 
 const page = {
-  initial: { opacity: 0, y: 14 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -10 },
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0 },
 };
 
-const homeCards = [
+const results = [
+  { value: "95%", label: "less manual review time" },
+  { value: "5M+", label: "data entries automated" },
+  { value: "2 mo", label: "faster FDA submission" },
+];
+
+const featured = [
   {
-    to: "/projects",
-    title: "Projects",
-    icon: "projects",
-    desc: "Automation, dashboards and “small tools with big leverage.”",
+    slug: "amc-booking-agent",
+    title: "AMC Booking Agent",
+    stack: "FastMCP, Claude Code, pytest",
+    metric: "5 typed tools",
   },
   {
-    to: "/background",
-    title: "Background",
-    icon: "background",
-    desc: "R&D + verification mindset, applied to software and systems.",
+    slug: "clinical-rag",
+    title: "Clinical RAG Evaluation Lab",
+    stack: "Bedrock, BM25, Lambda",
+    metric: "100% safety pass",
   },
   {
-    to: "/contact",
-    title: "Contact",
-    icon: "contact",
-    desc: "If you’re hiring or building, let’s connect.",
+    slug: "ophthalmic-imaging-pipeline",
+    title: "Ophthalmic Imaging Pipeline",
+    stack: "Dagster, lakeFS, Terraform",
+    metric: "8 accepted, 2 quarantined",
   },
 ];
 
-function CardIcon({ icon }) {
-  if (icon === "projects") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <rect x="4" y="4" width="6" height="6" rx="1.5" />
-        <rect x="14" y="4" width="6" height="6" rx="1.5" />
-        <rect x="4" y="14" width="6" height="6" rx="1.5" />
-        <rect x="14" y="14" width="6" height="6" rx="1.5" />
-      </svg>
-    );
-  }
-
-  if (icon === "background") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M8 5h8.5a2.5 2.5 0 0 1 2.5 2.5V18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
-        <path d="M6 8H5a2 2 0 0 0-2 2v9.5A2.5 2.5 0 0 0 5.5 22H14" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M6.5 6h11a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4 3v-3H6.5A2.5 2.5 0 0 1 4 15.5v-7A2.5 2.5 0 0 1 6.5 6Z" />
-      <path d="M8 11h8M8 14h5" />
-    </svg>
-  );
-}
-
 export default function Home() {
-  
   usePageTitle("Home");
-  
+
   return (
     <Motion.section
       className="hero"
@@ -70,57 +46,51 @@ export default function Home() {
       initial="initial"
       animate="animate"
       exit="exit"
-      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.15 }}
     >
-      <div className="hero-bg" aria-hidden="true" />
       <div className="hero-inner">
-        <Motion.p
-          className="badge"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.04, duration: 0.4 }}
-        >
-          <span className="badge-location">LA Based</span>
-          <span className="badge-copy">R&D Engineer • Automation Builder</span>
-        </Motion.p>
+        <p className="home-eyebrow">
+          <span className="home-eyebrow-accent">Los Angeles</span>
+          <span aria-hidden="true">/</span>
+          <span>R&amp;D engineer, medical devices</span>
+        </p>
 
-        <Motion.h1
-          className="headline"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.07, duration: 0.5 }}
-        >
-          Building tools that feel effortless.
-        </Motion.h1>
+        <h1 className="headline">
+          Verification engineer building production AI for regulated healthcare.
+        </h1>
 
-        <Motion.p
-          className="subhead"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.10, duration: 0.5 }}
-        >
-          I create clean, high-impact software and automation, then ship it fast.
-          This site is a hub for my projects, experiments and future work.
-        </Motion.p>
+        <p className="subhead">
+          I design the evidence behind medical devices and now apply the same standard to LLM
+          systems: grounded, traceable, tested.
+        </p>
 
-        <Motion.div
-          className="cards"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.17, duration: 0.6 }}
-        >
-          {homeCards.map((card) => (
-            <Link to={card.to} className="card" key={card.to}>
-              <div className="card-title-row">
-                <span className="card-icon" aria-hidden="true">
-                  <CardIcon icon={card.icon} />
-                </span>
-                <div className="card-title">{card.title}</div>
-              </div>
-              <div className="card-desc">{card.desc}</div>
-            </Link>
+        <dl className="home-results">
+          {results.map((item) => (
+            <div className="home-result" key={item.label}>
+              <dt className="home-result-value">{item.value}</dt>
+              <dd className="home-result-label">{item.label}</dd>
+            </div>
           ))}
-        </Motion.div>
+        </dl>
+
+        <div className="home-list-head">
+          <h2 className="home-list-title">Projects</h2>
+          <Link className="home-list-all" to="/projects">
+            All projects
+          </Link>
+        </div>
+
+        <ul className="home-list">
+          {featured.map((project) => (
+            <li key={project.slug}>
+              <Link className="home-row" to={`/${project.slug}`}>
+                <span className="home-row-title">{project.title}</span>
+                <span className="home-row-stack">{project.stack}</span>
+                <span className="home-row-metric">{project.metric}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </Motion.section>
   );

@@ -1,6 +1,6 @@
 # Design rules for dantenavarro.com
 
-Status: DRAFT. Type pair and accent color are proposals for Dante to confirm. Everything else is a rule to follow.
+Status: Look B ("technical") chosen by Dante. Tokens below are implemented in `src/styles.css`.
 
 ## Who reads this site
 A hiring manager or engineer with two minutes. They want to know: what does this person do, what did they ship, and can they explain it plainly. Show judgment and results, not a stack list.
@@ -13,12 +13,15 @@ A hiring manager or engineer with two minutes. They want to know: what does this
 - Numbers need a source in the page ("95% less manual review" says what was measured).
 - Fix typos before shipping. Prefer short sentences and bullets of one line.
 
-## Visual direction (proposed)
-- Flat surfaces, hairline borders, strong text contrast. One accent color used for links, status and one primary action only.
-- Proposed accent: a single warm or green hue (not purple, not cyan). Confirm before use.
-- Proposed type: a distinct display face for headings plus a clean text face for body (self-hosted or Google Fonts). `system-ui` only as fallback.
-- Spacing on a 4px scale; max content width 1100px (already used in the header).
-- Real images (screenshots, a photo) beat icons and diagrams-in-boxes.
+## Visual direction: technical
+- Graphite background `#0E0F11`, flat panels `#16181B` (hover `#1C1F23`), 1px borders `#2A2D31`.
+- Text `#E6E7E9`, muted text `#9A9DA3`.
+- One accent, amber `#E8A33D`: links, metrics, status labels and the one primary action. Green/red only for real success/error states.
+- Type: IBM Plex Sans for body and headings, IBM Plex Mono for labels, stacks, metrics and eyebrow text.
+- Corners 4-8px. Chips and tags are square-ish, not pills.
+- Real numbers go up front (results strip on Home). Prefer a table-like list over a grid of cards.
+- Spacing on a 4px scale; max content width 1100px.
+- Real screenshots beat icons and diagrams-in-boxes.
 
 ## Banned patterns
 - Purple/cyan radial gradient backgrounds.

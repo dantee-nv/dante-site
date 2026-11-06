@@ -317,7 +317,7 @@ export default function Projects() {
 
       <Motion.div className="grid" variants={grid} initial="initial" animate="animate">
         {sortedProjects.map((project) => {
-          const skills = project.atGlance?.skills || [];
+          const skills = (project.atGlance?.skills || []).slice(0, 4);
           const isSearchMatch = highlightedProjectSlugs.has(project.slug);
 
           return (
