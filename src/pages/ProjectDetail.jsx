@@ -3,33 +3,34 @@ import { Link, useParams } from "react-router-dom";
 import { motion as Motion } from "framer-motion";
 
 import { Accordion } from "../components/Accordion";
-import AmcThirtyDayWatchSignupPanel from "../components/AmcThirtyDayWatchSignupPanel";
-import CodingChallengeChatPanel from "../components/CodingChallengeChatPanel";
-import ClinicalRagDemoPanel from "../components/ClinicalRagDemoPanel";
-import MermaidDiagram from "../components/MermaidDiagram";
-import OphthalmicPipelineDemoPanel from "../components/OphthalmicPipelineDemoPanel";
-import PaperSearchDemoPanel from "../components/PaperSearchDemoPanel";
-import ProjectDemoPanel from "../components/ProjectDemoPanel";
 import { getProjectBySlug } from "../data/projects";
 import usePageTitle from "../hooks/usePageTitle";
 import NotFound from "./NotFound";
 
+const AmcThirtyDayWatchSignupPanel = React.lazy(() => import("../components/AmcThirtyDayWatchSignupPanel"));
+const CodingChallengeChatPanel = React.lazy(() => import("../components/CodingChallengeChatPanel"));
+const ClinicalRagDemoPanel = React.lazy(() => import("../components/ClinicalRagDemoPanel"));
+const MermaidDiagram = React.lazy(() => import("../components/MermaidDiagram"));
+const OphthalmicPipelineDemoPanel = React.lazy(() => import("../components/OphthalmicPipelineDemoPanel"));
+const PaperSearchDemoPanel = React.lazy(() => import("../components/PaperSearchDemoPanel"));
+const ProjectDemoPanel = React.lazy(() => import("../components/ProjectDemoPanel"));
+
 const page = {
-  initial: { opacity: 0, y: 14, filter: "blur(6px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-  exit: { opacity: 0, y: -10, filter: "blur(6px)" },
+  initial: { opacity: 0, y: 14 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -10 },
 };
 
 const flow = {
   initial: {},
   animate: {
-    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+    transition: { staggerChildren: 0.03, delayChildren: 0.03 },
   },
 };
 
 const pop = {
-  initial: { opacity: 0, y: 12, filter: "blur(6px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0 },
 };
 
 function formatStatus(status) {
@@ -161,11 +162,13 @@ export default function ProjectDetail() {
                     <h3>{section.heading}</h3>
                     {section.body ? <p>{section.body}</p> : null}
                     {section.visual?.kind === "mermaid" ? (
-                      <MermaidDiagram
-                        markdown={section.visual.markdown}
-                        caption={section.visual.caption}
-                        ariaLabel={section.visual.caption || `${section.heading} diagram`}
-                      />
+                      <React.Suspense fallback={null}>
+                        <MermaidDiagram
+                          markdown={section.visual.markdown}
+                          caption={section.visual.caption}
+                          ariaLabel={section.visual.caption || `${section.heading} diagram`}
+                        />
+                      </React.Suspense>
                     ) : null}
                     {section.visual?.kind === "image" && section.visual.src ? (
                       <figure className="project-diagram project-diagram-image">
@@ -194,7 +197,7 @@ export default function ProjectDetail() {
                   </section>
 
                   {shouldRenderAmcSignup && section.heading === "Work Completed" ? (
-                    <AmcThirtyDayWatchSignupPanel />
+                    <React.Suspense fallback={null}><AmcThirtyDayWatchSignupPanel /></React.Suspense>
                   ) : null}
                 </React.Fragment>
               ))}
@@ -223,7 +226,7 @@ export default function ProjectDetail() {
       initial="initial"
       animate="animate"
       exit="exit"
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
     >
       <Motion.div variants={flow} initial="initial" animate="animate">
         <Motion.div variants={pop} transition={{ duration: 0.35 }}>
@@ -295,31 +298,31 @@ export default function ProjectDetail() {
 
         {project.slug === "rag-hr-chatbot" ? (
           <Motion.div variants={pop} transition={{ duration: 0.35 }}>
-            <ProjectDemoPanel />
+            <React.Suspense fallback={null}><ProjectDemoPanel /></React.Suspense>
           </Motion.div>
         ) : null}
 
         {project.slug === "semantic-paper-search-bedrock" ? (
           <Motion.div variants={pop} transition={{ duration: 0.35 }}>
-            <PaperSearchDemoPanel />
+            <React.Suspense fallback={null}><PaperSearchDemoPanel /></React.Suspense>
           </Motion.div>
         ) : null}
 
         {project.slug === "clinical-rag" ? (
           <Motion.div variants={pop} transition={{ duration: 0.35 }}>
-            <ClinicalRagDemoPanel />
+            <React.Suspense fallback={null}><ClinicalRagDemoPanel /></React.Suspense>
           </Motion.div>
         ) : null}
 
         {project.slug === "ophthalmic-imaging-pipeline" ? (
           <Motion.div variants={pop} transition={{ duration: 0.35 }}>
-            <OphthalmicPipelineDemoPanel />
+            <React.Suspense fallback={null}><OphthalmicPipelineDemoPanel /></React.Suspense>
           </Motion.div>
         ) : null}
 
         {project.slug === "coding-challenge-chatbot" ? (
           <Motion.div variants={pop} transition={{ duration: 0.35 }}>
-            <CodingChallengeChatPanel />
+            <React.Suspense fallback={null}><CodingChallengeChatPanel /></React.Suspense>
           </Motion.div>
         ) : null}
 

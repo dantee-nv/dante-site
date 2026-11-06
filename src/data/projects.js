@@ -95,7 +95,7 @@ const baseProjects = [
       fix:
         "I built a small, inspectable pipeline that validates image/metadata pairs, isolates failures, versions accepted data, exports labeling tasks, imports annotations, and emits deterministic release artifacts.",
       outcome:
-        "The result is an interview-ready systems demo for explaining orchestration, storage layout, data contracts, labeling, dataset versioning, and release reproducibility without using patient data.",
+        "The result is a working demo that makes orchestration, storage layout, data contracts, labeling, dataset versioning, and release reproducibility easy to walk through without using patient data.",
     },
     status: "live",
     tags: [
@@ -175,7 +175,7 @@ const baseProjects = [
         bullets: [
           "`training.csv` and `validation.csv` include image ID, object path, modality, label, checksum, and lakeFS version.",
           "`validation_report.json` preserves accepted and quarantined record details.",
-          "`dataset_manifest.json` summarizes raw, valid, quarantined, training, and validation counts for interview review.",
+          "`dataset_manifest.json` summarizes raw, valid, quarantined, training, and validation counts so a release can be checked at a glance.",
         ],
       },
       {
@@ -649,7 +649,7 @@ const baseProjects = [
           "Designed an interactive challenge flow that aligns with the existing visual system.",
           "Integrated challenge development into the broader background and projects narrative.",
           "Used the feature as a proving ground for iterative UX and frontend implementation decisions.",
-          "Mobile use case developed.",
+          "Works on mobile as well as desktop.",
         ],
       },
       {
@@ -705,7 +705,7 @@ const baseProjects = [
       problem:
         "Learning about your city often feels passive even through a curated trivia night.",
       fix:
-        "I devloped an interactive quiz app with friendly competition, making local discovery more engaging and replayable.",
+        "I developed an interactive quiz app with friendly competition, making local discovery more engaging and replayable.",
     },
     status: "in-progress",
     tags: ["Swift", "SwiftUI", "MVVM", "JSON Decoding", "iOS", "LLM Integration"],
@@ -720,7 +720,7 @@ const baseProjects = [
       metrics: [
         { label: "Platform", value: "iOS (SwiftUI)", tone: "info" },
         { label: "Current Cities", value: "LA deployed, multiple cities scaffolded", tone: "neutral" },
-        { label: "Question Source", value: "JSON output of LLM generated daily quizes; live API deployed", tone: "success" },
+        { label: "Question Source", value: "JSON output of LLM-generated daily quizzes; live API deployed", tone: "success" },
       ],
     },
     template: "case-study",

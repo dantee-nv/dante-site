@@ -60,21 +60,21 @@ const quickSearches = [
 ];
 
 const page = {
-  initial: { opacity: 0, y: 14, filter: "blur(6px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-  exit: { opacity: 0, y: -10, filter: "blur(6px)" },
+  initial: { opacity: 0, y: 14 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -10 },
 };
 
 const grid = {
   initial: {},
   animate: {
-    transition: { staggerChildren: 0.08, delayChildren: 0.46 },
+    transition: { staggerChildren: 0.03, delayChildren: 0.14 },
   },
 };
 
 const tile = {
-  initial: { opacity: 0, y: 12, filter: "blur(6px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0 },
 };
 
 export default function Projects() {
@@ -222,21 +222,21 @@ export default function Projects() {
       initial="initial"
       animate="animate"
       exit="exit"
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="projects-header">
         <div className="projects-header-copy">
           <Motion.h2
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.45 }}
+            transition={{ delay: 0.04, duration: 0.45 }}
           >
             Projects
           </Motion.h2>
           <Motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
+            transition={{ delay: 0.09, duration: 0.5 }}
           >
             Explore shipped work, in-progress builds and{" "}
             <span className="projects-copy-break">upcoming experiments.</span>
@@ -249,7 +249,7 @@ export default function Projects() {
           onSubmit={handleSearchSubmit}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.38, duration: 0.45 }}
+          transition={{ delay: 0.11, duration: 0.45 }}
         >
           <div className="projects-search-main">
             <label className="sr-only" htmlFor="projects-search-input">

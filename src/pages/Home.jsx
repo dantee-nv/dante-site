@@ -4,9 +4,9 @@ import { motion as Motion } from "framer-motion";
 import usePageTitle from "../hooks/usePageTitle";
 
 const page = {
-  initial: { opacity: 0, y: 14, filter: "blur(6px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-  exit: { opacity: 0, y: -10, filter: "blur(6px)" },
+  initial: { opacity: 0, y: 14 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -10 },
 };
 
 const homeCards = [
@@ -70,7 +70,7 @@ export default function Home() {
       initial="initial"
       animate="animate"
       exit="exit"
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="hero-bg" aria-hidden="true" />
       <div className="hero-inner">
@@ -78,7 +78,7 @@ export default function Home() {
           className="badge"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.4 }}
+          transition={{ delay: 0.04, duration: 0.4 }}
         >
           <span className="badge-location">LA Based</span>
           <span className="badge-copy">R&D Engineer • Automation Builder</span>
@@ -88,7 +88,7 @@ export default function Home() {
           className="headline"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.5 }}
+          transition={{ delay: 0.07, duration: 0.5 }}
         >
           Building tools that feel effortless.
         </Motion.h1>
@@ -97,7 +97,7 @@ export default function Home() {
           className="subhead"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.5 }}
+          transition={{ delay: 0.10, duration: 0.5 }}
         >
           I create clean, high-impact software and automation, then ship it fast.
           This site is a hub for my projects, experiments and future work.
@@ -107,7 +107,7 @@ export default function Home() {
           className="cards"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.55, duration: 0.6 }}
+          transition={{ delay: 0.17, duration: 0.6 }}
         >
           {homeCards.map((card) => (
             <Link to={card.to} className="card" key={card.to}>

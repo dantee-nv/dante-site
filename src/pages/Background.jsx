@@ -4,9 +4,9 @@ import { createPortal } from "react-dom";
 import usePageTitle from "../hooks/usePageTitle";
 
 const page = {
-  initial: { opacity: 0, y: 14, filter: "blur(6px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-  exit: { opacity: 0, y: -10, filter: "blur(6px)" },
+  initial: { opacity: 0, y: 14 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -10 },
 };
 
 function AccordionItem({ id, title, children }) {
@@ -61,10 +61,10 @@ function AccordionItem({ id, title, children }) {
           >
             <Motion.div
               className="accordion-inner"
-              initial={{ opacity: 0, y: -4, filter: "blur(2px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -3, filter: "blur(1px)" }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -3 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1], delay: 0.01 }}
             >
               <div className="accordion-inner-body">{children}</div>
             </Motion.div>
@@ -1130,12 +1130,12 @@ export default function Background() {
       initial="initial"
       animate="animate"
       exit="exit"
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
     >
       <Motion.h2
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.15, duration: 0.45 }}
+        transition={{ delay: 0.04, duration: 0.45 }}
       >
         Background
       </Motion.h2>
@@ -1144,7 +1144,7 @@ export default function Background() {
         className="background-intro-title"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.25, duration: 0.45 }}
+        transition={{ delay: 0.07, duration: 0.45 }}
       >
         Summary
       </Motion.h3>
@@ -1153,7 +1153,7 @@ export default function Background() {
         className="background-intro"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4, duration: 0.5 }}
+        transition={{ delay: 0.12, duration: 0.5 }}
       >
         Engineer with 6+ years of experience building production AI systems, leading
         design verification strategy, and developing data-driven solutions in regulated
@@ -1168,12 +1168,12 @@ export default function Background() {
         className="accordion"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.42, duration: 0.6 }}
+        transition={{ delay: 0.13, duration: 0.6 }}
       >
         <Motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.48, duration: 0.5 }}
+          transition={{ delay: 0.14, duration: 0.5 }}
         >
           <AccordionItem id="work-experience" title="Work Experience">
             <CompanyHeader
@@ -1282,7 +1282,7 @@ export default function Background() {
         <Motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.56, duration: 0.5 }}
+          transition={{ delay: 0.17, duration: 0.5 }}
         >
           <AccordionItem id="skills" title="Skills">
             <div className="skills-grid">
@@ -1345,7 +1345,7 @@ export default function Background() {
         <Motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.64, duration: 0.5 }}
+          transition={{ delay: 0.19, duration: 0.5 }}
         >
           <AccordionItem id="research" title="Research">
             <CompanyHeader
@@ -1401,7 +1401,7 @@ export default function Background() {
         <Motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.72, duration: 0.5 }}
+          transition={{ delay: 0.22, duration: 0.5 }}
         >
           <AccordionItem id="education" title="Education">
             <CompanyHeader company="Johns Hopkins University" role="Degrees (2020)" meta="" />
