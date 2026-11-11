@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { motion as Motion } from "framer-motion";
 
 import { Accordion } from "../components/Accordion";
+import BarChart from "../components/BarChart";
 import { getProjectBySlug } from "../data/projects";
 import usePageTitle from "../hooks/usePageTitle";
 import NotFound from "./NotFound";
@@ -169,6 +170,13 @@ export default function ProjectDetail() {
                           ariaLabel={section.visual.caption || `${section.heading} diagram`}
                         />
                       </React.Suspense>
+                    ) : null}
+                    {section.visual?.kind === "bars" ? (
+                      <BarChart
+                        title={section.visual.title}
+                        groups={section.visual.groups}
+                        caption={section.visual.caption}
+                      />
                     ) : null}
                     {section.visual?.kind === "image" && section.visual.src ? (
                       <figure className="project-diagram project-diagram-image">

@@ -3,6 +3,33 @@ import clinicalRagArchitectureFlow from "../content/clinical-rag/architecture.mm
 import ophthalmicImagingArchitectureFlow from "../content/ophthalmic-imaging-pipeline/architecture.mmd?raw";
 import paperSearchArchitectureFlow from "../content/research-paper-search/architecture.mmd?raw";
 import amcBookingAgentArchitectureFlow from "../content/amc-booking-agent/architecture.mmd?raw";
+import { modeSummaries as clinicalRagModeSummaries } from "../../backend/clinical_rag/eval/eval_results.json";
+
+const clinicalRagBedrock = clinicalRagModeSummaries.bedrock_titan_semantic_plus_bm25_rrf_rerank;
+const clinicalRagLocal = clinicalRagModeSummaries.local_hash_vector_plus_lexical_rrf_rerank;
+const toPercent = (value) => Math.round(value * 100);
+
+const clinicalRagEvalChart = {
+  kind: "bars",
+  title: `Retrieval modes compared on ${clinicalRagBedrock.evalQuestions} golden questions`,
+  groups: [
+    {
+      label: "Retrieval hit@3",
+      rows: [
+        { label: "Bedrock + BM25", value: toPercent(clinicalRagBedrock.retrievalHitAt3), highlight: true },
+        { label: "Local vectors", value: toPercent(clinicalRagLocal.retrievalHitAt3) },
+      ],
+    },
+    {
+      label: "Citation correctness",
+      rows: [
+        { label: "Bedrock + BM25", value: toPercent(clinicalRagBedrock.citationCorrectness), highlight: true },
+        { label: "Local vectors", value: toPercent(clinicalRagLocal.citationCorrectness) },
+      ],
+    },
+  ],
+  caption: `The tradeoff: average latency is ${Math.round(clinicalRagLocal.averageLatencyMs)} ms for local vectors and ${Math.round(clinicalRagBedrock.averageLatencyMs)} ms with Bedrock. Source: backend/clinical_rag/eval/eval_results.json.`,
+};
 
 const validSkillLanes = new Set([
   "frontend",
@@ -298,6 +325,7 @@ const baseProjects = [
         heading: "Evaluation",
         body:
           "The project includes an offline eval script that compares retrieval modes across golden questions, not-found cases, and safety probes.",
+        visual: clinicalRagEvalChart,
         bullets: [
           "Current eval artifact covers 30 golden MedQuAD questions plus unsafe-request and not-found probes.",
           "Metrics include retrieval hit@3, citation correctness, not-found accuracy, safety pass rate, average latency, and estimated cost by retrieval mode.",

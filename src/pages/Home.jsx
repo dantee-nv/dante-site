@@ -10,38 +10,83 @@ const page = {
 };
 
 const qualities = [
-  { value: "Evidence-first", label: "Every claim traces back to data, a source or a test." },
-  { value: "Audit-ready", label: "Built the way regulated work has to be: documented and reviewable." },
-  { value: "End to end", label: "From first prototype to a deployed, working system." },
+  {
+    icon: "evidence",
+    tone: "teal",
+    title: "Evidence-first",
+    desc: "Every claim traces back to data, a source or a test.",
+  },
+  {
+    icon: "audit",
+    tone: "pink",
+    title: "Audit-ready",
+    desc: "Built the way regulated work has to be: documented and reviewable.",
+  },
+  {
+    icon: "route",
+    tone: "orange",
+    title: "End to end",
+    desc: "From first prototype to a deployed, working system.",
+  },
 ];
 
 const capabilities = [
   {
     title: "AI and LLM systems",
-    desc: "RAG, semantic search and LLM workflows that cite their sources, with latency, cost and safety checks built in.",
-    tags: "RAG, embeddings, evals, guardrails",
+    desc: "RAG, semantic search and LLM workflows that cite their sources.",
+    flow: ["question", "retrieve", "cite", "safety check"],
   },
   {
     title: "Data pipelines and automation",
-    desc: "Python pipelines that replace manual processing, validate their inputs and produce results someone can audit.",
-    tags: "Python, Dagster, AWS, Playwright",
+    desc: "Python pipelines that validate their inputs and produce results someone can audit.",
+    flow: ["raw", "validate", "quarantine", "release"],
   },
   {
     title: "Full-stack and mobile",
-    desc: "React front ends, serverless AWS backends and native iOS apps, shipped end to end.",
-    tags: "React, Lambda, SwiftUI",
+    desc: "React front ends, serverless AWS backends and native iOS apps.",
+    flow: ["React", "API Gateway", "Lambda", "DynamoDB"],
   },
   {
     title: "Verification in regulated medtech",
-    desc: "Design verification strategy, test rationales and traceable evidence that supports FDA submissions.",
-    tags: "DV strategy, ISO 5840, risk-based testing",
+    desc: "Design verification strategy and traceable evidence for FDA submissions.",
+    flow: ["risk", "test rationale", "evidence", "submission"],
   },
   {
     title: "Test systems and prototyping",
-    desc: "3D-printed fixtures, sensors and CAD that recreate real-world conditions for testing.",
-    tags: "SolidWorks, sensors, rapid prototyping",
+    desc: "3D-printed fixtures, sensors and CAD that recreate real-world conditions.",
+    flow: ["sensor", "fixture", "test run", "data"],
   },
 ];
+
+function QualityIcon({ icon }) {
+  if (icon === "evidence") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+        <path d="M14 3v5h5" />
+        <circle cx="11" cy="14" r="2.5" />
+        <path d="m13 16 2 2" />
+      </svg>
+    );
+  }
+
+  if (icon === "audit") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="6" cy="18" r="2" />
+      <circle cx="18" cy="6" r="2" />
+      <path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7" />
+    </svg>
+  );
+}
 
 export default function Home() {
   usePageTitle("Home");
@@ -71,25 +116,34 @@ export default function Home() {
           the software around them.
         </p>
 
-        <dl className="home-results">
+        <p className="section-label home-label">How I work</p>
+        <ul className="home-qualities">
           {qualities.map((item) => (
-            <div className="home-result" key={item.label}>
-              <dt className="home-result-value">{item.value}</dt>
-              <dd className="home-result-label">{item.label}</dd>
-            </div>
+            <li className="home-quality" key={item.title}>
+              <span className={`icon-ring tone-${item.tone}`}>
+                <QualityIcon icon={item.icon} />
+              </span>
+              <h2 className="home-quality-title">{item.title}</h2>
+              <p className="home-quality-desc">{item.desc}</p>
+            </li>
           ))}
-        </dl>
+        </ul>
 
-        <div className="home-list-head">
-          <h2 className="home-list-title">What I do</h2>
-        </div>
-
+        <p className="section-label home-label">What I do</p>
         <ul className="home-list">
           {capabilities.map((item) => (
             <li className="home-row" key={item.title}>
-              <span className="home-row-title">{item.title}</span>
-              <span className="home-row-desc">{item.desc}</span>
-              <span className="home-row-tags">{item.tags}</span>
+              <div className="home-row-text">
+                <h3 className="home-row-title">{item.title}</h3>
+                <p className="home-row-desc">{item.desc}</p>
+              </div>
+              <ol className="flow" aria-label={`${item.title}: ${item.flow.join(", ")}`}>
+                {item.flow.map((step) => (
+                  <li className="flow-node" key={step}>
+                    {step}
+                  </li>
+                ))}
+              </ol>
             </li>
           ))}
         </ul>

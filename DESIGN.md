@@ -1,6 +1,6 @@
 # Design rules for dantenavarro.com
 
-Status: Look B ("technical") chosen by Dante. Tokens below are implemented in `src/styles.css`.
+Status: Look B ("technical") with Astro-style color, chosen by Dante. Tokens below are implemented in `src/styles.css`.
 
 ## Who reads this site
 A hiring manager or engineer with two minutes. They want to know: what does this person do, what did they ship, and can they explain it plainly. Show judgment and results, not a stack list.
@@ -14,17 +14,19 @@ A hiring manager or engineer with two minutes. They want to know: what does this
 - Fix typos before shipping. Prefer short sentences and bullets of one line.
 
 ## Visual direction: technical
-- Graphite background `#0E0F11`, flat panels `#16181B` (hover `#1C1F23`), 1px borders `#2A2D31`.
+- Graphite-navy background `#0B0D14`, flat panels `#12141C` (hover `#181B24`), 1px borders `#262A33`.
 - Text `#E6E7E9`, muted text `#9A9DA3`.
-- One accent, amber `#E8A33D`: links, metrics, status labels and the one primary action. Green/red only for real success/error states.
+- Primary accent: violet `#8B7CFF` for links, focus, active states and the one primary action.
+- Highlight colors, used only for graphics (icon rings, flow lines, chart bars), one hue per item: pink `#E0457B`, teal `#4FD1C5`, orange `#F0A04B`.
+- Gradients are allowed in exactly two places: the small section label text (pink to purple) and the highlighted bar in a chart (blue to teal). Never on backgrounds or cards.
 - Type: IBM Plex Sans for body and headings, IBM Plex Mono for labels, stacks, metrics and eyebrow text.
 - Corners 4-8px. Chips and tags are square-ish, not pills.
 - Home leads with the claim, a strip of three qualities (no single-project numbers), then a plain list of what Dante does. Prefer a table-like list over a grid of cards.
 - Spacing on a 4px scale; max content width 1100px.
-- Real screenshots beat icons and diagrams-in-boxes.
+- Prefer small graphics over blocks of text: outlined icon rings, short flow diagrams, simple bar charts from real data. Real screenshots beat both.
 
 ## Banned patterns
-- Purple/cyan radial gradient backgrounds.
+- Gradient or glow backgrounds of any color.
 - Glass/translucent cards as the default container. Use a card only to group related content, one card style site-wide.
 - Blur-in entrance on every element, staggered entrance delays over 100ms total.
 - More than 4 skill chips on a card. Chip lists belong on the detail page, grouped.
