@@ -1,0 +1,149 @@
+/* Site-wide tablet and phone breakpoints (860px, 480px). */
+@media (max-width: 860px){
+  .cards{ grid-template-columns: 1fr; }
+  .project-row{ grid-template-columns: 1fr auto; }
+  .project-row-summary{ grid-column: 1 / -1; }
+  .projects-header{
+    flex-direction: column;
+    gap: 16px;
+  }
+  .projects-search{
+    max-width: none;
+    padding-top: 0;
+  }
+  .projects-search-shortcuts{
+    padding-right: 0;
+  }
+  .hero-inner{ padding-top: 32px; }
+  .header-inner{
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    row-gap: 10px;
+  }
+  .logo{
+    min-width: 0;
+  }
+  .nav{
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nav-link{
+    white-space: nowrap;
+  }
+  .project-metric-pill{
+    max-width: 100%;
+  }
+  .coding-chat-message{
+    max-width: 100%;
+  }
+  .coding-chat-actions{
+    align-items: stretch;
+  }
+  .amc-signup-actions{
+    align-items: stretch;
+  }
+  .clinical-rag-data-header{
+    flex-direction: column;
+  }
+  .clinical-rag-eval-header{
+    flex-direction: column;
+  }
+  .clinical-rag-eval-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .clinical-rag-mode-comparison{
+    grid-template-columns: 1fr;
+  }
+  .clinical-rag-data-counts{
+    justify-content: flex-start;
+  }
+  .clinical-rag-data-controls,
+  .clinical-rag-data-layout{
+    grid-template-columns: 1fr;
+  }
+  .clinical-rag-data-list{
+    max-height: 320px;
+  }
+  .ophthalmic-pipeline-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ophthalmic-dagster-showcase{
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px){
+  .header-inner{
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .logo-name{
+    max-width: 100%;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nav{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .nav-link{
+    text-align: center;
+    padding-inline: 6px;
+  }
+  .clinical-rag-eval-grid{
+    grid-template-columns: 1fr;
+  }
+  .clinical-rag-mode-toggle{
+    grid-template-columns: 1fr;
+  }
+  .ophthalmic-pipeline-grid{
+    grid-template-columns: 1fr;
+  }
+  .ophthalmic-dagster-copy ul{
+    grid-template-columns: 1fr;
+  }
+  .card-title-row{
+    gap: 8px;
+  }
+  .card-icon{
+    width: 28px;
+    height: 28px;
+  }
+  .card-icon svg{
+    width: 14px;
+    height: 14px;
+  }
+  .project-skill-chip{
+    font-size: 0.78rem;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .project-skill-lane{
+    font-size: 0.62rem;
+    padding: 2px 5px;
+  }
+  .project-metric-pill{
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .project-metric-label{
+    font-size: 0.62rem;
+    padding: 2px 6px;
+  }
+  .project-metric-value{
+    font-size: 0.78rem;
+  }
+  .coding-chat-button-row{
+    width: 100%;
+  }
+  .coding-chat-button-row .btn{
+    width: 100%;
+  }
+  .amc-signup-actions .btn{
+    width: 100%;
+  }
+}

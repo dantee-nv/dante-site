@@ -1,0 +1,123 @@
+/* Project CTA row and contact page. */
+.project-cta-row{
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-cta-row a:focus-visible{
+  outline: none;
+  border-color: rgba(255,255,255,0.30);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.12);
+}
+
+.contact-form{
+  margin-top: 0;
+  width: 100%;
+  padding: clamp(18px, 2vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  display: grid;
+  gap: 14px;
+}
+
+.contact-page{
+  width: min(1560px, 100%);
+  max-width: min(1560px, 100%);
+  padding-inline: clamp(18px, 4vw, 56px);
+}
+
+.contact-intro{
+  max-width: 92ch;
+}
+
+.contact-field{
+  display: grid;
+  gap: 6px;
+}
+
+.contact-label{
+  font-weight: 650;
+}
+
+.contact-input,
+.contact-textarea{
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.contact-input:focus,
+.contact-textarea:focus{
+  outline: none;
+  border-color: rgba(255,255,255,0.30);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.08);
+}
+
+.contact-textarea{
+  resize: vertical;
+  min-height: 160px;
+}
+
+.contact-error{
+  margin: 0;
+  color: #ffb4b4;
+  font-size: 0.92rem;
+}
+
+.contact-honeypot{
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form-actions{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contact-helper{
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.btn:disabled{
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.contact-status{
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-weight: 550;
+}
+
+.contact-status.success{
+  background: rgba(82, 255, 163, 0.13);
+  border-color: rgba(82, 255, 163, 0.30);
+}
+
+.contact-status.error{
+  background: rgba(255, 110, 110, 0.12);
+  border-color: rgba(255, 110, 110, 0.30);
+}
+
+.contact-row{
+  margin-top: 16px;
+  display:flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}

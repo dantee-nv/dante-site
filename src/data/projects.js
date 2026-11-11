@@ -111,6 +111,8 @@ function normalizeOpportunity(rawOpportunity) {
 const baseProjects = [
   {
     slug: "ophthalmic-imaging-pipeline",
+    featured: true,
+    flow: ["raw images", "validate", "version", "label", "release"],
     title: "Ophthalmic Imaging Dataset Pipeline",
     summary:
       "An AWS-first proof of concept showing how ophthalmic OCT and RGB image data can move from raw ingestion through validation, lakeFS versioning, Label Studio review, and reproducible train/validation release artifacts.",
@@ -160,7 +162,7 @@ const baseProjects = [
     },
     sections: [
       {
-        heading: "Goal and Scope",
+        heading: "What the demo covers",
         body:
           "The goal is to demonstrate the dataset infrastructure around ophthalmic imaging AI, not to train a model. The default dataset uses synthetic OCT-like and fundus-like images so the demo is safe to explain publicly while still exercising image validation paths.",
         bullets: [
@@ -232,6 +234,8 @@ const baseProjects = [
   },
   {
     slug: "clinical-rag",
+    featured: true,
+    flow: ["safety gate", "retrieve", "rerank", "cited answer"],
     title: "Clinical RAG Evaluation Lab",
     summary:
       "A separate clinical RAG project built around public MedQuAD data, focused on metabolic health, no-stigma safety boundaries, retrieval evaluation, and production-shaped API design.",
@@ -283,7 +287,7 @@ const baseProjects = [
     },
     sections: [
       {
-        heading: "Goal and Scope",
+        heading: "What it is",
         body:
           "This project is intentionally separate from the HR chatbot. It demonstrates a production-shaped clinical RAG workflow for public metabolic-health information, with no PHI and no patient-specific medical advice.",
         bullets: [
@@ -359,6 +363,8 @@ const baseProjects = [
   },
   {
     slug: "amc-booking-agent",
+    featured: true,
+    flow: ["question", "skill", "MCP tools", "showtimes"],
     title: "AMC Booking Agent",
     summary:
       "A natural-language AMC showtime discovery system built as a full agentic stack: an MCP server with five typed tools, a Claude Code skill that auto-loads on AMC intent, and a context-isolation subagent for heavy multi-theater queries.",
@@ -640,7 +646,7 @@ const baseProjects = [
     },
     sections: [
       {
-        heading: "Goal and Scope",
+        heading: "Goals",
         body:
           "The goal was to launch a clean site that feels intentional, presents work clearly and gives visitors a direct way to start a conversation.",
         bullets: [
@@ -760,7 +766,7 @@ const baseProjects = [
     },
     sections: [
       {
-        heading: "Goal and Scope",
+        heading: "The app",
         body:
           "Cabbie Quiz is an iOS quiz app focused on city-specific learning, designed to turn local knowledge into a fast, interactive game loop.",
         bullets: [
@@ -770,7 +776,7 @@ const baseProjects = [
         ],
       },
       {
-        heading: "Purpose of the Application",
+        heading: "Why city-specific quizzes",
         body:
           "The app solves the problem of making city-specific learning engaging by packaging local facts into short trivia rounds.",
         bullets: [
@@ -813,7 +819,7 @@ const baseProjects = [
         ],
       },
       {
-        heading: "What Makes It Impressive",
+        heading: "AI content and the quiz loop",
         body:
           "The project combines applied AI content generation with a production-minded mobile interaction loop.",
         bullets: [
@@ -895,7 +901,7 @@ const baseProjects = [
     },
     sections: [
       {
-        heading: "Goal and Scope",
+        heading: "Design goal",
         body:
           "The objective is to make coding challenge support feel like a tutor session, not a one-shot answer generator.",
         bullets: [
@@ -1013,7 +1019,7 @@ const baseProjects = [
     },
     sections: [
       {
-        heading: "Goal and Scope",
+        heading: "The problem",
         body:
           "This workflow improves how a Sales Development Representative (SDR) works a defined territory by converting manual profile-by-profile qualification into a repeatable pipeline from one search URL.",
         bullets: [
@@ -1077,7 +1083,7 @@ const baseProjects = [
         },
       },
       {
-        heading: "What This Demonstrates",
+        heading: "What changed",
         body:
           "The project demonstrates measurable process improvement, not just scraping output, by preserving lead quality intent while removing manual SDR bottlenecks.",
         bullets: [
@@ -1155,7 +1161,7 @@ const baseProjects = [
     },
     sections: [
       {
-        heading: "Goal and Scope",
+        heading: "One architecture, any document set",
         body:
           "This project implements a reusable RAG architecture that can be applied to any approved document set. The live demo showcases the same system against a Nestle HR policy PDF.",
         bullets: [
@@ -1281,7 +1287,7 @@ const baseProjects = [
     },
     sections: [
       {
-        heading: "Goal and Scope",
+        heading: "What it does",
         body:
           "This demo is built for context-first literature discovery. Users can paste notes, an abstract, or a research question and receive the top semantically relevant papers in one response.",
         bullets: [
@@ -1415,7 +1421,7 @@ const baseProjects = [
     },
     sections: [
       {
-        heading: "Goal and Scope",
+        heading: "The problem",
         body:
           "The AMC mobile app and website only expose one day of showtimes at a time, which makes it hard to track IMAX availability across upcoming dates. This project was built to provide a broader IMAX view so I can plan around specific IMAX releases, which do not always align cleanly with standard theatrical listings.",
         bullets: [
@@ -1518,8 +1524,10 @@ function normalizeProject(project) {
 export const projects = baseProjects.map(normalizeProject);
 
 export const projectCardList = projects.map(
-  ({ slug, title, summary, cardSummary, status, tags, template, atGlance }) => ({
+  ({ slug, title, summary, cardSummary, status, tags, template, atGlance, featured, flow }) => ({
     slug,
+    featured: Boolean(featured),
+    flow: flow || [],
     title,
     summary: cardSummary || summary,
     status,

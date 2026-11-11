@@ -85,7 +85,10 @@ export default function Contact() {
     "Website Inquiry"
   )}`;
 
-  usePageTitle("Contact");
+  usePageTitle(
+    "Contact",
+    "Send Dante Navarro a message about AI, automation or medical device engineering work."
+  );
 
   const isSending = submitState.status === "sending";
 

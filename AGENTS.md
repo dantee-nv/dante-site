@@ -3,10 +3,12 @@
 React 19 + Vite + React Router + Framer Motion personal site, hosted on AWS Amplify. Backend demos live in `backend/` and `infra/` (Python Lambda, SAM).
 
 ## Where things are
-- Pages: `src/pages/` (Home, Projects, ProjectDetail, Background, Contact)
-- Project content: `src/data/projects.js` (all case-study copy), diagrams in `src/content/*/architecture.mmd`
+- Pages: `src/pages/` (Home, Projects, ProjectDetail, Background, Contact). Project URLs are `/projects/:slug`; `/:slug` redirects there.
+- Project content: `src/data/projects.js` (all case-study copy; `featured: true` plus `flow` puts a project in the Featured list), diagrams in `src/content/*/architecture.mmd`
+- Résumé content: `src/data/background.js`. Skills Challenge game: `src/components/SkillsArcade.jsx`.
+- Per-page title and description: pass both to `usePageTitle(title, description)`.
 - Demo panels: `src/components/*DemoPanel.jsx`, `CodingChallengeChatPanel.jsx`
-- Styles: `src/styles.css` (single file, tokens at the top)
+- Styles: `src/styles.css` only lists `@import`s of `src/styles/*.css`, in cascade order. Tokens are in `src/styles/base.css`. Add new rules to the file for that page or component; do not reorder the imports.
 - Design and voice rules: read `DESIGN.md` before any UI or copy change.
 
 ## Workflow

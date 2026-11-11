@@ -60,25 +60,16 @@ const quickSearches = [
 ];
 
 const page = {
-  initial: { opacity: 0, y: 14 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -10 },
-};
-
-const grid = {
-  initial: {},
-  animate: {
-    transition: { staggerChildren: 0.03, delayChildren: 0.14 },
-  },
-};
-
-const tile = {
-  initial: { opacity: 0, y: 12 },
-  animate: { opacity: 1, y: 0 },
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0 },
 };
 
 export default function Projects() {
-  usePageTitle("Projects");
+  usePageTitle(
+    "Projects",
+    "Case studies from Dante Navarro: RAG and agent systems, data pipelines, automation and apps, each with the result and the build."
+  );
   const [draftSearchQuery, setDraftSearchQuery] = useState("");
   const [highlightedProjectSlugList, setHighlightedProjectSlugList] = useState([]);
   const [isDraggingShortcuts, setIsDraggingShortcuts] = useState(false);
@@ -90,7 +81,8 @@ export default function Projects() {
     startX: 0,
   });
   const suppressShortcutClick = useRef(false);
-  const sortedProjects = projectCardList;
+  const featuredProjects = projectCardList.filter((project) => project.featured);
+  const otherProjects = projectCardList.filter((project) => !project.featured);
   const highlightedProjectSlugs = new Set(highlightedProjectSlugList);
 
   function handleSearchChange(event) {
@@ -222,7 +214,7 @@ export default function Projects() {
       initial="initial"
       animate="animate"
       exit="exit"
-      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.15 }}
     >
       <div className="projects-header">
         <div className="projects-header-copy">
@@ -315,51 +307,65 @@ export default function Projects() {
         </Motion.form>
       </div>
 
-      <Motion.div className="grid" variants={grid} initial="initial" animate="animate">
-        {sortedProjects.map((project) => {
-          const skills = (project.atGlance?.skills || []).slice(0, 4);
-          const isSearchMatch = highlightedProjectSlugs.has(project.slug);
-
-          return (
-            <Motion.div
-              key={project.slug}
-              className="tile-frame"
-              variants={tile}
-              transition={{ duration: 0.35 }}
+      <p className="section-label projects-label">Featured</p>
+      <ul className="featured-list">
+        {featuredProjects.map((project) => (
+          <li key={project.slug}>
+            <Link
+              className={`featured-card${highlightedProjectSlugs.has(project.slug) ? " search-match" : ""}`}
+              to={`/projects/${project.slug}`}
             >
-              <Link
-                className={`tile tile-link${isSearchMatch ? " search-match" : ""}`}
-                to={`/${project.slug}`}
+              <div className="featured-card-top">
+                <h3 className="featured-card-title">{project.title}</h3>
+                <span className={`project-status ${project.status}`}>
+                  {formatStatus(project.status)}
+                </span>
+              </div>
+              <p className="featured-card-summary">{project.summary}</p>
+              {project.flow.length > 0 ? (
+                <ol className="flow" aria-label={`${project.title}: ${project.flow.join(", ")}`}>
+                  {project.flow.map((step) => (
+                    <li className="flow-node" key={step}>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              <ul
+                className="project-skill-list project-skill-list-outline"
+                aria-label={`${project.title} skills`}
               >
-                <div className="tile-top">
-                  <h3 className="tile-title">{project.title}</h3>
-                  <span className={`project-status ${project.status}`}>
-                    {formatStatus(project.status)}
-                  </span>
-                </div>
-
-                <p className="tile-summary">{project.summary}</p>
-
-                {skills.length > 0 ? (
-                  <ul
-                    className="project-skill-list project-skill-list-outline"
-                    aria-label={`${project.title} skills`}
+                {(project.atGlance?.skills || []).slice(0, 4).map((skill, index) => (
+                  <li
+                    className="project-skill-chip project-skill-chip-outline"
+                    key={`${project.slug}-skill-${skill.label}-${index}`}
                   >
-                    {skills.map((skill, index) => (
-                      <li
-                        className="project-skill-chip project-skill-chip-outline"
-                        key={`${project.slug}-skill-${skill.label}-${index}`}
-                      >
-                        {skill.label}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </Link>
-            </Motion.div>
-          );
-        })}
-      </Motion.div>
+                    {skill.label}
+                  </li>
+                ))}
+              </ul>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <p className="section-label projects-label">More projects</p>
+      <ul className="project-rows">
+        {otherProjects.map((project) => (
+          <li key={project.slug}>
+            <Link
+              className={`project-row${highlightedProjectSlugs.has(project.slug) ? " search-match" : ""}`}
+              to={`/projects/${project.slug}`}
+            >
+              <span className="project-row-title">{project.title}</span>
+              <span className={`project-status ${project.status}`}>
+                {formatStatus(project.status)}
+              </span>
+              <span className="project-row-summary">{project.summary}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </Motion.section>
   );
 }
