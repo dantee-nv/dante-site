@@ -4,65 +4,93 @@ import { motion as Motion } from "framer-motion";
 import usePageTitle from "../hooks/usePageTitle";
 
 const page = {
-  initial: { opacity: 0, y: 14, filter: "blur(6px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-  exit: { opacity: 0, y: -10, filter: "blur(6px)" },
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0 },
 };
 
-const homeCards = [
+const qualities = [
   {
-    to: "/projects",
-    title: "Projects",
-    icon: "projects",
-    desc: "Automation, dashboards and “small tools with big leverage.”",
+    icon: "evidence",
+    tone: "teal",
+    title: "Evidence-first",
+    desc: "Every claim traces back to data, a source or a test.",
   },
   {
-    to: "/background",
-    title: "Background",
-    icon: "background",
-    desc: "R&D + verification mindset, applied to software and systems.",
+    icon: "audit",
+    tone: "pink",
+    title: "Audit-ready",
+    desc: "Built the way regulated work has to be: documented and reviewable.",
   },
   {
-    to: "/contact",
-    title: "Contact",
-    icon: "contact",
-    desc: "If you’re hiring or building, let’s connect.",
+    icon: "route",
+    tone: "orange",
+    title: "End to end",
+    desc: "From first prototype to a deployed, working system.",
   },
 ];
 
-function CardIcon({ icon }) {
-  if (icon === "projects") {
+const capabilities = [
+  {
+    title: "AI and LLM systems",
+    desc: "RAG, semantic search and LLM workflows that cite their sources.",
+    flow: ["question", "retrieve", "cite", "safety check"],
+  },
+  {
+    title: "Data pipelines and automation",
+    desc: "Python pipelines that validate their inputs and produce results someone can audit.",
+    flow: ["raw", "validate", "quarantine", "release"],
+  },
+  {
+    title: "Full-stack and mobile",
+    desc: "React front ends, serverless AWS backends and native iOS apps.",
+    flow: ["React", "API Gateway", "Lambda", "DynamoDB"],
+  },
+  {
+    title: "Verification in regulated medtech",
+    desc: "Design verification strategy and traceable evidence for FDA submissions.",
+    flow: ["risk", "test rationale", "evidence", "submission"],
+  },
+  {
+    title: "Test systems and prototyping",
+    desc: "3D-printed fixtures, sensors and CAD that recreate real-world conditions.",
+    flow: ["sensor", "fixture", "test run", "data"],
+  },
+];
+
+function QualityIcon({ icon }) {
+  if (icon === "evidence") {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <rect x="4" y="4" width="6" height="6" rx="1.5" />
-        <rect x="14" y="4" width="6" height="6" rx="1.5" />
-        <rect x="4" y="14" width="6" height="6" rx="1.5" />
-        <rect x="14" y="14" width="6" height="6" rx="1.5" />
+        <path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+        <path d="M14 3v5h5" />
+        <circle cx="11" cy="14" r="2.5" />
+        <path d="m13 16 2 2" />
       </svg>
     );
   }
 
-  if (icon === "background") {
+  if (icon === "audit") {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M8 5h8.5a2.5 2.5 0 0 1 2.5 2.5V18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
-        <path d="M6 8H5a2 2 0 0 0-2 2v9.5A2.5 2.5 0 0 0 5.5 22H14" />
+        <path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z" />
+        <path d="m9 12 2 2 4-4" />
       </svg>
     );
   }
 
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M6.5 6h11a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4 3v-3H6.5A2.5 2.5 0 0 1 4 15.5v-7A2.5 2.5 0 0 1 6.5 6Z" />
-      <path d="M8 11h8M8 14h5" />
+      <circle cx="6" cy="18" r="2" />
+      <circle cx="18" cy="6" r="2" />
+      <path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7" />
     </svg>
   );
 }
 
 export default function Home() {
-  
   usePageTitle("Home");
-  
+
   return (
     <Motion.section
       className="hero"
@@ -70,57 +98,61 @@ export default function Home() {
       initial="initial"
       animate="animate"
       exit="exit"
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.15 }}
     >
-      <div className="hero-bg" aria-hidden="true" />
       <div className="hero-inner">
-        <Motion.p
-          className="badge"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.4 }}
-        >
-          <span className="badge-location">LA Based</span>
-          <span className="badge-copy">R&D Engineer • Automation Builder</span>
-        </Motion.p>
+        <p className="home-eyebrow">
+          <span className="home-eyebrow-accent">Los Angeles</span>
+          <span aria-hidden="true">/</span>
+          <span>R&amp;D engineer, medical devices</span>
+        </p>
 
-        <Motion.h1
-          className="headline"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.5 }}
-        >
-          Building tools that feel effortless.
-        </Motion.h1>
+        <h1 className="headline">
+          Building AI and automation for people who can&apos;t afford wrong answers.
+        </h1>
 
-        <Motion.p
-          className="subhead"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.5 }}
-        >
-          I create clean, high-impact software and automation, then ship it fast.
-          This site is a hub for my projects, experiments and future work.
-        </Motion.p>
+        <p className="subhead">
+          Six years of medical device engineering, now applied to LLM tools, data pipelines and
+          the software around them.
+        </p>
 
-        <Motion.div
-          className="cards"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.55, duration: 0.6 }}
-        >
-          {homeCards.map((card) => (
-            <Link to={card.to} className="card" key={card.to}>
-              <div className="card-title-row">
-                <span className="card-icon" aria-hidden="true">
-                  <CardIcon icon={card.icon} />
-                </span>
-                <div className="card-title">{card.title}</div>
-              </div>
-              <div className="card-desc">{card.desc}</div>
-            </Link>
+        <p className="section-label home-label">How I work</p>
+        <ul className="home-qualities">
+          {qualities.map((item) => (
+            <li className="home-quality" key={item.title}>
+              <span className={`icon-ring tone-${item.tone}`}>
+                <QualityIcon icon={item.icon} />
+              </span>
+              <h2 className="home-quality-title">{item.title}</h2>
+              <p className="home-quality-desc">{item.desc}</p>
+            </li>
           ))}
-        </Motion.div>
+        </ul>
+
+        <p className="section-label home-label">What I do</p>
+        <ul className="home-list">
+          {capabilities.map((item) => (
+            <li className="home-row" key={item.title}>
+              <div className="home-row-text">
+                <h3 className="home-row-title">{item.title}</h3>
+                <p className="home-row-desc">{item.desc}</p>
+              </div>
+              <ol className="flow" aria-label={`${item.title}: ${item.flow.join(", ")}`}>
+                {item.flow.map((step) => (
+                  <li className="flow-node" key={step}>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </li>
+          ))}
+        </ul>
+
+        <nav className="home-links" aria-label="Explore the site">
+          <Link to="/projects">See projects</Link>
+          <Link to="/background">Read my background</Link>
+          <Link to="/contact">Get in touch</Link>
+        </nav>
       </div>
     </Motion.section>
   );

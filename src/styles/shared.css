@@ -1,0 +1,212 @@
+/* Shared pieces: hero shell, buttons, cards, page shell, background page shell. */
+.hero{
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-height: calc(100vh - 130px);
+  min-height: calc(100dvh - 130px);
+}
+.hero-bg{
+  position:absolute;
+  inset: -2px;
+  background: none;
+  pointer-events:none;
+}
+
+.hero-inner{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 44px 18px 70px;
+  position: relative;
+}
+
+.badge{
+  display:inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+.badge-copy{
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.04);
+  color: var(--muted);
+}
+
+.badge-location{
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(139,124,255,0.42);
+  color: rgba(139,124,255,0.95);
+  background: rgba(139,124,255,0.12);
+  box-shadow: none;
+}
+
+.headline{
+  margin: 16px 0 0;
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.subhead{
+  margin: 14px 0 0;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.cta-row{
+  margin-top: 22px;
+  display:flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn{
+  appearance: none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: transparent;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  font-weight: 600;
+}
+.btn:hover{ transform: translateY(-1px); }
+.btn.primary{
+  background: rgba(255,255,255,0.12);
+}
+.btn.primary:hover{
+  background: rgba(255,255,255,0.16);
+  border-color: rgba(255,255,255,0.22);
+}
+.btn.ghost{
+  background: transparent;
+}
+.btn.ghost:hover{
+  background: rgba(255,255,255,0.06);
+}
+
+.cards{
+  margin-top: 34px;
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.card{
+  padding: 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--line);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.card:hover{
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.20);
+}
+.card-title-row{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.card-icon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.card-icon svg{
+  display: block;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card:hover .card-icon,
+.card:focus-visible .card-icon{
+  background: rgba(255,255,255,0.10);
+  border-color: rgba(255,255,255,0.22);
+  color: var(--text);
+}
+
+.card-title{ font-weight: 700; margin-bottom: 0; }
+.card-desc{ color: var(--muted); line-height: 1.5; }
+
+.page{
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 44px 18px 70px;
+}
+
+.background-page{
+  min-height: calc(100vh - 130px);
+  min-height: calc(100dvh - 130px);
+}
+
+.background-page p{
+  max-width: 100%;
+}
+
+.background-page .accordion{
+  gap: 14px;
+}
+
+.background-page .accordion-header{
+  padding: 18px 20px;
+}
+
+.background-page .accordion-title{
+  font-size: 1.06rem;
+}
+
+.background-page .accordion-icon{
+  width: 34px;
+  height: 34px;
+}
+
+.background-page .accordion-inner-body{
+  padding: 0 20px 20px;
+}
+
+.background-page .accordion-inner p,
+.background-page .accordion-inner li{
+  font-size: 1.02rem;
+  line-height: 1.72;
+}
+
+.background-page .accordion-inner ul{
+  margin: 8px 0 16px;
+  padding-left: 20px;
+}
+.page h2{
+  margin: 0 0 12px;
+  font-size: 2rem;
+}
+.page p{ color: var(--muted); max-width: 70ch; line-height: 1.7; }

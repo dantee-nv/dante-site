@@ -5,7 +5,7 @@ import usePageTitle from "../hooks/usePageTitle";
 
 export default function NotFound() {
 
-  usePageTitle("404");
+  usePageTitle("Page not found");
   
   return (
     <Motion.section
